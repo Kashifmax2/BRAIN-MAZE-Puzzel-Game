@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIP Brain Maze Extreme Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="screen-content">
+                <div class="title-glow">
+                    <h1 class="game-title">VIP BRAIN MAZE</h1>
+                    <h2 class="subtitle">Extreme Edition</h2>
+                </div>
+                <div class="features-box">
+                    <p>🧩 30 Challenging Levels</p>
+                    <p>🗝️ Keys & Doors System</p>
+                    <p>⚠️ Deadly Traps</p>
+                    <p>💡 3 Hints Per Game</p>
+                    <p>🏆 Score Competition</p>
+                </div>
+                <div class="controls-info">
+                    <p>WASD / Arrow Keys / Touch</p>
+                </div>
+                <button id="start-btn" class="neon-btn pulse">START GAME</button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div id="game-hud">
+                <div class="hud-item level-hud">
+                    <span class="hud-label">LEVEL</span>
+                    <span id="level-display" class="hud-value">1</span>
+                </div>
+                <div class="hud-item timer-hud">
+                    <span class="hud-label">TIME</span>
+                    <span id="timer-display" class="hud-value">60</span>
+                </div>
+                <div class="hud-item score-hud">
+                    <span class="hud-label">SCORE</span>
+                    <span id="score-display" class="hud-value">0</span>
+                </div>
+                <div class="hud-item keys-hud">
+                    <span class="hud-label">KEYS</span>
+                    <span id="keys-display" class="hud-value">0/0</span>
+                </div>
+            </div>
+            <div id="maze-container">
+                <div id="maze"></div>
+            </div>
+            <div id="mobile-controls">
+                <button class="control-btn up-btn" data-direction="up">▲</button>
+                <div class="control-row">
+                    <button class="control-btn left-btn" data-direction="left">◄</button>
+                    <button class="control-btn down-btn" data-direction="down">▼</button>
+                    <button class="control-btn right-btn" data-direction="right">►</button>
+                </div>
+                <div class="action-row">
+                    <button id="hint-btn" class="action-btn">💡 HINT (3)</button>
+                    <button id="restart-level-btn" class="action-btn">🔄 RESTART</button>
+                </div>
+            </div>
+            <div id="message-box" class="hidden"></div>
+        </div>
+
+        <!-- Level Complete Screen -->
+        <div id="level-complete-screen" class="screen">
+            <div class="screen-content">
+                <h1 class="complete-title">LEVEL COMPLETE!</h1>
+                <div class="level-badge" id="level-badge">1</div>
+                <div class="stats-box">
+                    <div class="stat-row">
+                        <span>Time Bonus:</span>
+                        <span id="time-bonus" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Moves Bonus:</span>
+                        <span id="moves-bonus" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Level Score:</span>
+                        <span id="level-score" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-row total">
+                        <span>Total Score:</span>
+                        <span id="total-score" class="stat-value">0</span>
+                    </div>
+                </div>
+                <button id="next-level-btn" class="neon-btn">NEXT LEVEL</button>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="game-over-screen" class="screen">
+            <div class="screen-content">
+                <h1 class="game-over-title">GAME OVER</h1>
+                <div class="reason" id="fail-reason">Time's Up!</div>
+                <div class="stats-box">
+                    <div class="stat-row">
+                        <span>Final Score:</span>
+                        <span id="final-score" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Levels Completed:</span>
+                        <span id="levels-completed" class="stat-value">0</span>
+                    </div>
+                </div>
+                <button id="restart-btn" class="neon-btn">RESTART GAME</button>
+            </div>
+        </div>
+
+        <!-- Victory Screen -->
+        <div id="victory-screen" class="screen">
+            <div class="screen-content">
+                <h1 class="victory-title">🏆 VICTORY! 🏆</h1>
+                <h2 class="victory-sub">All Levels Complete!</h2>
+                <div class="trophy-animation">🏆</div>
+                <div class="stats-box">
+                    <div class="stat-row total">
+                        <span>Final Score:</span>
+                        <span id="victory-score" class="stat-value">0</span>
+                    </div>
+                </div>
+                <button id="play-again-btn" class="neon-btn pulse">PLAY AGAIN</button>
+            </div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
